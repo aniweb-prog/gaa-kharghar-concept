@@ -1,0 +1,5 @@
+import {chromium} from 'playwright';import {build} from 'esbuild';import fs from 'fs';const [,,W,H,n,port,out,...only]=process.argv;
+const js=(await build({stdin:{contents:"import{init}from'./src/plane3d.js';window.I=init;",resolveDir:process.cwd()},bundle:true,format:'iife',write:false})).outputFiles[0].text;
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});const p=await b.newPage();p.setDefaultTimeout(0);p.on('pageerror',e=>console.log(e.message));p.on('console',m=>m.type()==='error'&&console.log(m.text().slice(0,300)));
+await p.setContent('<body>');await p.addScriptTag({content:js});await p.evaluate(([W,H])=>{window.F=I(W,H)},[+W,+H]);
+for(let i=0;i<+n;i++){if(only.length&&!only.includes(''+i))continue;const u=await p.evaluate(([i,n,q])=>F(i,n,q),[i,+n,+port]);fs.writeFileSync(`${out}${String(i).padStart(3,'0')}.png`,Buffer.from(u.split(',')[1],'base64'));}await b.close();

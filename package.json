@@ -1,0 +1,1 @@
+{"name":"gaa-concept","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"@fontsource-variable/archivo":"^5","@fontsource/b612":"^5","@fontsource/b612-mono":"^5","esbuild":"^0.28.2","three":"^0.187.0"}}
